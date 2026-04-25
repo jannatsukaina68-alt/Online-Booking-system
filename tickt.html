@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Online Ticket Booking</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #104232;
+    }
+    .container {
+        width: 420px;
+        margin: 30px auto;
+        background: whitesmoke;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    h2 { text-align: center; }
+
+    label { display: block; margin-top: 10px; }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 6px;
+        margin-top: 5px;
+    }
+
+    .section { margin-top: 15px; }
+
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        width: 100%;
+        background: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    .price {
+        margin-top: 10px;
+        font-weight: bold;
+        color: green;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Online Ticket Booking</h2>
+
+    <form id="bookingForm">
+        <label>Full Name:</label>
+        <input type="text" id="name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" required>
+
+        <label>Phone:</label>
+        <input type="tel" id="phone" required>
+
+       
+        <div class="section">
+            <strong>Ticket Type:</strong><br>
+            <input type="radio" name="type" value="bus" checked> Bus<br>
+            <input type="radio" name="type" value="train"> Train<br>
+            <input type="radio" name="type" value="flight"> Flight
+        </div>
+
+        <label>From:</label>
+        <input type="text" id="from" required>
+
+        <label>To:</label>
+        <input type="text" id="to" required>
+
+        <label>Travel Date:</label>
+        <input type="date" id="date" required>
+
+        
+        <div class="section">
+            <strong>Class:</strong><br>
+            <select id="class">
+                <option value="1">Economy</option>
+                <option value="2">Business</option>
+                <option value="3">First Class</option>
+            </select>
+        </div>
+
+       
+        <div class="section">
+            <strong>Extras:</strong><br>
+            <input type="checkbox" class="extra" value="200"> Meal<br>
+            <input type="checkbox" class="extra" value="300"> Window Seat<br>
+            <input type="checkbox" class="extra" value="500"> Extra Luggage
+        </div>
+
+        <div class="price" id="price">Total Price: Rs 0</div>
+
+        <button type="submit">Book Ticket</button>
+    </form>
+</div>
+
+<script>
+function calculatePrice() {
+    let basePrice = 0;
+
+    
+    let type = document.querySelector('input[name="type"]:checked').value;
+
+    if (type === "bus") basePrice = 1000;
+    else if (type === "train") basePrice = 2000;
+    else if (type === "flight") basePrice = 5000;
+
+    
+    let classMultiplier = document.getElementById("class").value;
+    basePrice *= classMultiplier;
+
+    
+    let extras = document.querySelectorAll(".extra:checked");
+    extras.forEach(e => {
+        basePrice += parseInt(e.value);
+    });
+
+    document.getElementById("price").innerText = "Total Price: Rs " + basePrice;
+}
+
+
+document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener("change", calculatePrice);
+});
+
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+
+    if (from === to) {
+        alert("From and To cities cannot be same!");
+        return;
+    }
+
+    alert(" Ticket Booked Successfully!");
+});
+</script>
+
+</body>
+</html>
